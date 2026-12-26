@@ -232,10 +232,24 @@ MAJOR_INFO = {
     "Sociology": ("Sociology", "Social Sciences"),
     "Sport Analytics": ("Sport Analytics", "Social Sciences"),
     "Sport Management": ("Sport Management", "Social Sciences"),
-    # Unresolved -- flagged for manual review, division left unknown.
+    # Not undergraduate majors (see HIDDEN_PROGRAMS), so no division.
     "Education": (None, None),
     "Environmental Analysis": (None, None),
     "Human-Comp Inter & Humn Factrs": (None, None),
+}
+
+# Programs the directory lists in the major field that are not current Rice
+# undergraduate majors (graduate programs, or a major closed to anyone who
+# started after Fall 2019), checked against the 2026-27 General Announcements.
+# They stay in MAJOR_INFO so combined fields still split correctly, but the
+# site doesn't show them.
+HIDDEN_PROGRAMS = {
+    "Biochemistry and Cell Biology",
+    "Bioscience & Health Policy",
+    "Education",
+    "Environmental Analysis",
+    "Human-Comp Inter & Humn Factrs",
+    "Industrial Engineering",
 }
 
 GRADE_ORDER = {"Freshman": 0, "Sophomore": 1, "Junior": 2, "Senior": 3}
@@ -299,6 +313,8 @@ def classify_major(raw_major, atomic_dict, unmapped_leaf_majors):
         for piece in pieces:
             if piece in DIVISION_MARKERS:
                 division_set.add(DIVISION_MARKERS[piece])
+                continue
+            if piece in HIDDEN_PROGRAMS:
                 continue
             info = MAJOR_INFO.get(piece)
             if info is None:
@@ -422,11 +438,10 @@ def main():
         json.dump(students, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
 
-    if review_rows:
-        with open(OUT_DIR / "needs_review.csv", "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=["source", "name", "college", "grade", "raw_major"])
-            w.writeheader()
-            w.writerows(review_rows)
+    with open(OUT_DIR / "needs_review.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["source", "name", "college", "grade", "raw_major"])
+        w.writeheader()
+        w.writerows(review_rows)
 
     integrated_count = sum(1 for s in students if s["isFlagged"])
     print(f"Total people: {len(students)} ({integrated_count} integrated from the flagged list, {skipped_pre_2022} skipped as pre-Fall-2022)")

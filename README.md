@@ -5,9 +5,16 @@ name (with typo-tolerant "did you mean" suggestions), or browse/filter by
 college, class year, school/division, and major — including double majors
 and students who haven't declared a specific major yet.
 
-Matriculation year and email are intentionally not shown or published;
-see [docs/needs_review.csv](docs/needs_review.csv) for the handful of
-majors the automated classifier couldn't confidently place.
+Emails and NetIDs are not shown or published. Matriculation year is: it is
+in `docs/data.js`, and the site shows it when you click the asterisk next to
+a grade.
+
+Majors were checked against Rice's
+[2026-27 degree chart](https://ga.rice.edu/undergraduate-students/academic-opportunities/degree-chart/).
+Six programs in the directory's major field aren't current undergraduate
+majors, so the site hides them (`HIDDEN_PROGRAMS` in `docs/build_data.py`).
+Majors the build can't place are listed in
+[docs/needs_review.csv](docs/needs_review.csv).
 
 ## Live site
 

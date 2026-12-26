@@ -213,7 +213,7 @@
 
   .empty-state { text-align: center; padding: 40px 20px; color: var(--gray-600); }
 
-  .pagination { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 16px; }
+  .pagination { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 16px; }
   .pagination button {
     padding: 6px 12px;
     border: 1px solid var(--border);
@@ -223,6 +223,19 @@
     font-size: 0.85rem;
   }
   .pagination button:disabled { opacity: 0.4; cursor: default; }
+  .page-picker { cursor: text; }
+  .page-picker input {
+    width: 3.2em;
+    padding: 4px 2px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    text-align: center;
+  }
+  .page-picker:hover input { border-color: var(--border); background: white; }
+  .page-picker input:focus { border-color: var(--blue-light); background: white; outline: none; }
 
   footer { text-align: center; color: var(--gray-400); font-size: 0.78rem; padding: 20px; }
 </style>
@@ -280,7 +293,7 @@
   <div class="pagination" id="pagination"></div>
 </div>
 
-<footer>Data sourced from Rice's public student directory. Matriculation year and email are intentionally not shown.</footer>
+<footer>Data sourced from Rice's public student directory.</footer>
 
 <script src="data.js"></script>
 <script>
@@ -537,9 +550,26 @@ function renderResults(filtered) {
   if (totalPages > 1) {
     pag.innerHTML = `
       <button id="prevPage" ${state.page === 1 ? "disabled" : ""}>&larr; Prev</button>
-      <span>Page ${state.page} of ${totalPages}</span>
+      <label class="page-picker" title="Click to type a page number">Page <input id="pageInput" type="text" inputmode="numeric" autocomplete="off" aria-label="Page number" value="${state.page}"> of ${totalPages}</label>
       <button id="nextPage" ${state.page === totalPages ? "disabled" : ""}>Next &rarr;</button>
     `;
+    const pageInput = document.getElementById("pageInput");
+    pageInput.addEventListener("focus", () => pageInput.select());
+    const goToTypedPage = () => {
+      const text = pageInput.value.trim();
+      // Past-the-end numbers go to the nearest page; anything else is undone.
+      const page = /^\d+$/.test(text) ? Math.min(Math.max(Number(text), 1), totalPages) : state.page;
+      pageInput.value = page;
+      if (page === state.page) return;
+      state.page = page;
+      render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+    pageInput.addEventListener("blur", goToTypedPage);
+    pageInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") goToTypedPage();
+      if (e.key === "Escape") { pageInput.value = state.page; pageInput.blur(); }
+    });
     document.getElementById("prevPage")?.addEventListener("click", () => { state.page--; render(); window.scrollTo({top:0,behavior:"smooth"}); });
     document.getElementById("nextPage")?.addEventListener("click", () => { state.page++; render(); window.scrollTo({top:0,behavior:"smooth"}); });
   } else {
