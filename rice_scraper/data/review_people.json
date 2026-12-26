@@ -94,7 +94,7 @@
     "affiliation": "Senior",
     "matriculation_term": "Fall 2026",
     "college": "Brown College",
-    "major": "Engineering Division",
+    "major": "Computer Science",
     "college_page": "https://search.rice.edu/people/college/brown-college/",
     "review_priority": "medium",
     "possible_reason": "calculated grade differs from listed affiliation"
@@ -144,7 +144,7 @@
     "affiliation": "Sophomore",
     "matriculation_term": "Fall 2023",
     "college": "Duncan College",
-    "major": "Biosciences",
+    "major": "Computer Science Biosciences",
     "college_page": "https://search.rice.edu/people/college/duncan-college/",
     "review_priority": "medium",
     "possible_reason": "calculated grade differs from listed affiliation"
@@ -484,7 +484,7 @@
     "affiliation": "Junior",
     "matriculation_term": "Spring 2023",
     "college": "Wiess College",
-    "major": "Humanities Division",
+    "major": "Media Studies",
     "college_page": "https://search.rice.edu/people/college/wiess-college/",
     "review_priority": "medium",
     "possible_reason": "matriculation year may indicate a gap year, extended program, or graduate student"

@@ -1,3 +1,5 @@
 .DS_Store
 __pycache__/
 *.pyc
+# Pulled directory data (has emails/NetIDs) and backups: never publish
+rice_scraper/private/

@@ -147,6 +147,7 @@ MANUAL_SPLITS = {
 MAJOR_INFO = {
     # Architecture
     "Architecture": ("Architecture", "Architecture"),
+    "Architecture & Bldg Science": ("Architecture & Building Science", "Architecture"),
     "Architectural Studies": ("Architectural Studies", "Architecture"),
     # Business
     "Business": ("Business", "Business"),
@@ -158,6 +159,7 @@ MAJOR_INFO = {
     "Civil & Environmental Engineer": ("Civil & Environmental Engineering", "Engineering"),
     "Environmental Engineering": ("Environmental Engineering", "Engineering"),
     "Electrical & Computer Eng.": ("Electrical & Computer Engineering", "Engineering"),
+    "Industrial Engineering": ("Industrial Engineering", "Engineering"),
     "Materials Science & NanoEng": ("Materials Science & NanoEngineering", "Engineering"),
     "Mechanical Engineering": ("Mechanical Engineering", "Engineering"),
     "Computer Science": ("Computer Science", "Engineering"),
@@ -172,6 +174,7 @@ MAJOR_INFO = {
     "Classical Studies": ("Classical Studies", "Humanities"),
     "English": ("English", "Humanities"),
     "French Studies": ("French Studies", "Humanities"),
+    "German Studies": ("German Studies", "Humanities"),
     "History": ("History", "Humanities"),
     "Medieval/Early Modern Studies": ("Medieval/Early Modern Studies", "Humanities"),
     "Media Studies": ("Media Studies", "Humanities"),
@@ -185,6 +188,7 @@ MAJOR_INFO = {
     "Composition": ("Composition", "Music"),
     "Music": ("Music", "Music"),
     "Music History": ("Music History", "Music"),
+    "Music Theory": ("Music Theory", "Music"),
     "Orchestral Conducting": ("Orchestral Conducting", "Music"),
     "Bassoon Performance": ("Bassoon Performance", "Music"),
     "Cello Performance": ("Cello Performance", "Music"),

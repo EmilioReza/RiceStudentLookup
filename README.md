@@ -30,3 +30,16 @@ for the link (enabled after the first Pages deploy).
 ```
 python3 docs/build_data.py
 ```
+
+## Updating majors only
+
+```
+python3 rice_scraper/pull_directory.py          # slow pull; only with Rice's permission
+python3 rice_scraper/update_majors.py           # dry run and report
+python3 rice_scraper/update_majors.py --apply   # change majors, nothing else
+python3 docs/build_data.py
+```
+
+The directory's `robots.txt` disallows `/people/` for automated clients.
+Pulls, reports and backups contain personal data and stay in the
+git-ignored `rice_scraper/private/`.
