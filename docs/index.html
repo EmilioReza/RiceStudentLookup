@@ -133,16 +133,47 @@
 
   .major-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .major-header-row h3 { margin: 0; }
-  .sort-toggle {
-    font-size: 0.74rem;
-    color: var(--gray-600);
-    background: var(--gray-50);
+  .sort-control { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; color: var(--gray-600); white-space: nowrap; }
+  .sort-slider {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 184px;
+    padding: 2px;
+    background: var(--gray-100);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 4px 8px;
-    cursor: pointer;
+    border-radius: 999px;
   }
-  .sort-toggle:hover { background: var(--gray-100); }
+  .sort-slider::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 2px;
+    width: calc(50% - 2px);
+    background: var(--blue);
+    border-radius: 999px;
+    transition: transform 0.18s ease;
+  }
+  .sort-slider.popularity::before { transform: translateX(100%); }
+  .sort-slider button {
+    position: relative;
+    padding: 5px 0;
+    font: inherit;
+    font-size: 0.76rem;
+    color: var(--gray-600);
+    background: none;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.18s ease;
+  }
+  .sort-slider button:hover { color: var(--blue); }
+  .sort-slider button[aria-pressed="true"] { color: white; font-weight: 600; }
+  .sort-slider button:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .sort-slider::before, .sort-slider button { transition: none; }
+  }
 
   table { width: 100%; border-collapse: collapse; background: white; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
   thead th {
@@ -273,7 +304,13 @@
       <div class="filter-group" style="grid-column: 1 / -1;">
         <div class="major-header-row">
           <h3>Major</h3>
-          <button class="sort-toggle" id="majorSortToggle" title="Toggle major list sort order">Sort: A–Z</button>
+          <div class="sort-control">
+            <span>Sort by</span>
+            <div class="sort-slider" id="majorSort" role="group" aria-label="Sort majors by">
+              <button type="button" data-sort="alpha" aria-pressed="true">A–Z</button>
+              <button type="button" data-sort="popularity" aria-pressed="false">Popularity</button>
+            </div>
+          </div>
         </div>
         <input id="majorSearch" class="major-search" type="text" placeholder="Filter major list…">
         <div class="chip-list" id="majorChips"></div>
@@ -650,9 +687,14 @@ document.getElementById("undeclToggle").addEventListener("click", (e) => {
   render();
 });
 
-document.getElementById("majorSortToggle").addEventListener("click", (e) => {
-  state.majorSortMode = state.majorSortMode === "alpha" ? "popularity" : "alpha";
-  e.target.textContent = state.majorSortMode === "alpha" ? "Sort: A–Z" : "Sort: Popularity";
+document.getElementById("majorSort").addEventListener("click", (e) => {
+  const button = e.target.closest("button[data-sort]");
+  if (!button || button.dataset.sort === state.majorSortMode) return;
+  state.majorSortMode = button.dataset.sort;
+  const slider = e.currentTarget;
+  slider.classList.toggle("popularity", state.majorSortMode === "popularity");
+  slider.querySelectorAll("button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b === button)));
   render();
 });
 
