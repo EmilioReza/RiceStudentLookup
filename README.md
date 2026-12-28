@@ -7,7 +7,10 @@ and students who haven't declared a specific major yet.
 
 Emails and NetIDs are not shown or published. Matriculation year is: it is
 in `docs/data.js`, and the site shows it when you click the asterisk next to
-a grade.
+a grade. An asterisk next to a college means the person changed colleges;
+clicking it shows the history. That comes from comparing saved copies of the
+directory (one from 2025–26, two from Fall 2026), so earlier moves and exact
+transfer dates aren't known.
 
 Majors were checked against Rice's
 [2026-27 degree chart](https://ga.rice.edu/undergraduate-students/academic-opportunities/degree-chart/).
@@ -44,6 +47,7 @@ python3 docs/build_data.py
 python3 rice_scraper/pull_directory.py          # slow pull; only with Rice's permission
 python3 rice_scraper/update_majors.py           # dry run and report
 python3 rice_scraper/update_majors.py --apply   # change majors, nothing else
+python3 rice_scraper/build_college_history.py   # refresh college changes
 python3 docs/build_data.py
 ```
 

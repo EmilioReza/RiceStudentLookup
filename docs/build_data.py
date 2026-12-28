@@ -29,6 +29,7 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "rice_scraper" / "data"
 OUT_DIR = Path(__file__).resolve().parent
 CSV_PATH = DATA_DIR / "rice_people.csv"
 FLAGGED_PATH = DATA_DIR / "flagged_people.json"
+COLLEGE_HISTORY_PATH = DATA_DIR / "college_history.json"
 
 # Matches the scraper's own constant (rice_scraper/scrape_rice_people.py) so
 # a grade recomputed here from matriculation_term lines up with the
@@ -336,7 +337,12 @@ def classify_major(raw_major, atomic_dict, unmapped_leaf_majors):
 
 def build_student(name, college, raw_major, grade, grade_by_credits,
                    matriculation_term, is_flagged, flag_reason,
-                   atomic_dict, unmapped_leaf_majors, review_rows):
+                   atomic_dict, unmapped_leaf_majors, review_rows, college_history):
+    # Show the latest college when someone has moved since the site's scrape.
+    history = college_history.get("|".join((name, college, matriculation_term or "")))
+    if history:
+        college = history[-1]["college"]
+
     majors_out, division_set, no_major_declared, needs_review = classify_major(
         raw_major, atomic_dict, unmapped_leaf_majors
     )
@@ -360,6 +366,7 @@ def build_student(name, college, raw_major, grade, grade_by_credits,
     return {
         "name": name,
         "college": college,
+        "collegeHistory": history,
         "grade": grade,
         "gradeRank": GRADE_ORDER.get(grade, -1),
         "gradeByCredits": grade_by_credits or None,
@@ -381,6 +388,9 @@ def main():
     with open(FLAGGED_PATH, encoding="utf-8") as f:
         flagged_rows = json.load(f)
 
+    # Made by rice_scraper/build_college_history.py.
+    college_history = json.loads(COLLEGE_HISTORY_PATH.read_text(encoding="utf-8"))
+
     atomic_dict = build_atomic_dict()
     unmapped_leaf_majors = set()
     review_rows = []
@@ -399,6 +409,7 @@ def main():
             atomic_dict=atomic_dict,
             unmapped_leaf_majors=unmapped_leaf_majors,
             review_rows=review_rows,
+            college_history=college_history,
         ))
 
     # People the scraper excluded from the clean dataset because their
@@ -430,6 +441,7 @@ def main():
             atomic_dict=atomic_dict,
             unmapped_leaf_majors=unmapped_leaf_majors,
             review_rows=review_rows,
+            college_history=college_history,
         ))
 
     OUT_DIR.mkdir(exist_ok=True)
