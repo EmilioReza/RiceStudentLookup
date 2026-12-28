@@ -221,6 +221,34 @@
   }
   .flag-note { color: #9a6b00; }
 
+  /* Phones: same four columns, with smaller text and tighter spacing so they fit. */
+  @media (max-width: 600px) {
+    .container { padding-left: 12px; padding-right: 12px; }
+    table { table-layout: fixed; }
+    thead th:nth-child(1) { width: 26%; }
+    thead th:nth-child(2) { width: 18%; }
+    thead th:nth-child(3) { width: 23%; }
+    tbody td { overflow-wrap: break-word; }
+    thead th { padding: 8px 4px; font-size: 0.62rem; letter-spacing: 0.02em; }
+    tbody td { padding: 8px 4px; font-size: 0.75rem; }
+    thead th:first-child, tbody td:first-child { padding-left: 8px; }
+    thead th:last-child, tbody td:last-child { padding-right: 8px; }
+    .major-tag { padding: 1px 5px; margin-right: 0; font-size: 0.7rem; }
+    .div-tag { font-size: 0.68rem; }
+    .no-major { font-size: 0.72rem; }
+    .grade-detail-body { padding: 4px; font-size: 0.62rem; }
+  }
+  @media (max-width: 374px) {
+    tbody td { font-size: 0.7rem; }
+    .major-tag { padding: 1px 4px; font-size: 0.65rem; }
+  }
+  @media (max-width: 350px) {
+    thead th { font-size: 0.56rem; letter-spacing: 0; }
+    thead th:nth-child(2) { width: 20%; }
+    tbody td, .no-major { font-size: 0.66rem; }
+    .major-tag, .div-tag { font-size: 0.62rem; }
+  }
+
   .suggestions {
     background: #fff8e6;
     border: 1px solid #f0dca0;
@@ -474,7 +502,12 @@ function getFiltered() {
 }
 
 // ---------- rendering ----------
-function renderChips(container, items, counts, activeSet) {
+// Display only: "Baker College" -> "Baker". Filtering still uses the full name.
+function shortCollege(name) {
+  return name === "Sid Richardson College" ? "Sid Rich" : name.replace(/ College$/, "");
+}
+
+function renderChips(container, items, counts, activeSet, label = item => item) {
   container.innerHTML = "";
   // Options with nobody left under the current combination of filters are
   // hidden so the list stays easy to scan -- e.g. picking a college that
@@ -483,7 +516,7 @@ function renderChips(container, items, counts, activeSet) {
   for (const item of visible) {
     const chip = document.createElement("div");
     chip.className = "chip" + (activeSet.has(item) ? " active" : "");
-    chip.innerHTML = `${escapeHtml(item)} <span class="count">${counts[item] || 0}</span>`;
+    chip.innerHTML = `${escapeHtml(label(item))} <span class="count">${counts[item] || 0}</span>`;
     chip.addEventListener("click", () => {
       if (activeSet.has(item)) activeSet.delete(item);
       else activeSet.add(item);
@@ -535,7 +568,7 @@ function gradeCell(s) {
 
   const lines = [];
   if (s.matriculationYear && s.gradeByMatriculation) {
-    lines.push(`Matriculation year: ${s.matriculationYear} (${escapeHtml(s.gradeByMatriculation)})`);
+    lines.push(`Matricu&shy;lation year: ${s.matriculationYear} (${escapeHtml(s.gradeByMatriculation)})`);
   }
   if (s.gradeByCredits) {
     lines.push(`Grade by credits: ${escapeHtml(s.gradeByCredits)}`);
@@ -578,7 +611,7 @@ function renderResults(filtered) {
     } else {
       majorCell = `<span class="no-major">—</span>`;
     }
-    html += `<tr><td class="name-cell">${escapeHtml(s.name)}</td><td>${escapeHtml(s.college)}</td><td>${gradeCell(s)}</td><td>${majorCell}</td></tr>`;
+    html += `<tr><td class="name-cell">${escapeHtml(s.name)}</td><td>${escapeHtml(shortCollege(s.college))}</td><td>${gradeCell(s)}</td><td>${majorCell}</td></tr>`;
   }
   html += `</tbody></table>`;
   wrap.innerHTML = html;
@@ -623,7 +656,7 @@ function render() {
   const divisionCountsDyn = computeFacetCounts("divisions", s => s.divisions, queryMatchedSet);
   const majorCountsDyn = computeFacetCounts("majors", s => s.majors, queryMatchedSet);
 
-  renderChips(document.getElementById("collegeChips"), colleges, collegeCountsDyn, state.colleges);
+  renderChips(document.getElementById("collegeChips"), colleges, collegeCountsDyn, state.colleges, shortCollege);
   renderChips(document.getElementById("gradeChips"), GRADE_ORDER, gradeCountsDyn, state.grades);
   renderChips(document.getElementById("divisionChips"), DIVISION_ORDER, divisionCountsDyn, state.divisions);
 
