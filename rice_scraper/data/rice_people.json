@@ -27265,6 +27265,16 @@
     "calculated_grade": "Freshman"
   },
   {
+    "name": "Israel Cantu",
+    "affiliation": "",
+    "matriculation_term": "Fall 2024",
+    "college": "Martel College",
+    "major": "Computer Science",
+    "college_page": "",
+    "calculated_grade": "Junior",
+    "grade_note": "Added manually; not in the directory. Start term inferred from being a third-year junior."
+  },
+  {
     "name": "Ivan Yuan",
     "affiliation": "Senior",
     "matriculation_term": "Fall 2023",
